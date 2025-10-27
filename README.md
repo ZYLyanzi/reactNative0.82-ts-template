@@ -1,5 +1,23 @@
 # FbdProject
 
+# 1. 克隆项目
+git clone https://code.fujfu.com/tars/fubaodai_rn.git
+cd fubaodai_rn
+
+# 2. 安装依赖
+yarn install
+# 或者 npm install
+
+# 3. iOS平台（仅macOS）
+cd ios && pod install && cd ..
+yarn ios
+
+# 4. Android平台
+yarn android
+
+# 5. Web平台
+yarn web
+
 一个基于 React Native 的现代化移动应用项目，采用 TypeScript、MobX 状态管理、模块化架构设计。
 
 ## 📱 项目概述
