@@ -98,6 +98,7 @@ proguard/
 
 # CocoaPods
 **/Pods/
+ios/Podfile.lock
 /vendor/bundle/
 
 # Expo
