@@ -1,93 +1,377 @@
-# fubaodai_rn
+# FbdProject
 
+一个基于 React Native 的现代化移动应用项目，采用 TypeScript、MobX 状态管理、模块化架构设计。
 
+## 📱 项目概述
 
-## Getting started
+FbdProject 是一个功能完整的 React Native 应用，具有以下特点：
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- 🔐 用户认证系统（登录/登出）
+- 📱 跨平台支持（iOS/Android）
+- 🎨 现代化 UI 设计
+- 🔄 响应式状态管理
+- 🌐 HTTP 客户端集成
+- 💾 本地数据存储
+- 🛠️ 完整的开发工具链
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 🚀 技术栈
 
-## Add your files
+### 核心技术
+- **React Native** `0.82.0` - 跨平台移动应用框架
+- **TypeScript** `5.8.3` - 静态类型检查
+- **React** `19.1.1` - UI 组件库
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+### 状态管理
+- **MobX** `6.15.0` - 响应式状态管理
+- **mobx-react-lite** `4.1.1` - React 集成
+
+### 网络与存储
+- **Axios** `1.12.2` - HTTP 客户端
+- **AsyncStorage** `2.2.0` - 本地数据存储
+
+### UI 组件
+- **react-native-safe-area-context** `5.5.2` - 安全区域处理
+
+### 开发工具
+- **Babel** - JavaScript 编译器，支持装饰器语法
+- **ESLint** - 代码质量检查
+- **Prettier** - 代码格式化
+- **Jest** - 单元测试框架
+- **Metro** - React Native 打包工具
+
+## 📁 项目结构
 
 ```
-cd existing_repo
-git remote add origin https://code.fujfu.com/tars/fubaodai_rn.git
-git branch -M master
-git push -uf origin master
+FbdProject/
+├── src/                          # 源代码目录
+│   ├── components/               # 可复用组件
+│   │   └── TechStackDemo.tsx    # 技术栈演示组件
+│   ├── config/                  # 配置文件
+│   │   └── index.ts            # 应用配置
+│   ├── screens/                 # 页面组件
+│   │   └── LoginScreen.tsx     # 登录页面
+│   ├── services/                # 服务层
+│   │   ├── httpClient.ts       # HTTP 客户端配置
+│   │   ├── storageService.ts   # 本地存储服务
+│   │   └── userService.ts      # 用户相关 API
+│   ├── stores/                  # 状态管理
+│   │   ├── AppStore.ts         # 应用状态
+│   │   ├── RootStore.ts        # 根状态
+│   │   ├── StoreContext.tsx    # Context 提供者
+│   │   └── UserStore.ts        # 用户状态
+│   ├── types/                   # 类型定义
+│   │   ├── api.ts              # API 相关类型
+│   │   ├── common.ts           # 通用类型
+│   │   ├── index.ts            # 类型导出
+│   │   └── user.ts             # 用户相关类型
+│   └── utils/                   # 工具函数
+│       ├── device.ts           # 设备信息工具
+│       ├── format.ts           # 格式化工具
+│       ├── index.ts            # 工具导出
+│       ├── storage.ts          # 存储工具
+│       └── validation.ts       # 验证工具
+├── android/                     # Android 平台代码
+├── ios/                         # iOS 平台代码
+├── __tests__/                   # 测试文件
+├── App.tsx                      # 应用入口组件
+├── index.js                     # 应用入口文件
+├── package.json                 # 项目依赖配置
+├── tsconfig.json               # TypeScript 配置
+├── babel.config.js             # Babel 配置
+├── metro.config.js             # Metro 打包配置
+├── .env                        # 环境变量配置
+├── .env.development            # 开发环境配置
+├── .env.production             # 生产环境配置
+└── README.md                   # 项目文档
 ```
 
-## Integrate with your tools
+## 🏗️ 架构设计
 
-- [ ] [Set up project integrations](https://code.fujfu.com/tars/fubaodai_rn/-/settings/integrations)
+### 分层架构
 
-## Collaborate with your team
+1. **表现层 (Presentation Layer)**
+   - `screens/` - 页面组件
+   - `components/` - 可复用组件
+   - 负责 UI 渲染和用户交互
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+2. **业务逻辑层 (Business Logic Layer)**
+   - `stores/` - MobX 状态管理
+   - 负责业务逻辑和状态管理
 
-## Test and Deploy
+3. **服务层 (Service Layer)**
+   - `services/` - API 调用和数据处理
+   - 负责与后端 API 通信
 
-Use the built-in continuous integration in GitLab.
+4. **工具层 (Utility Layer)**
+   - `utils/` - 通用工具函数
+   - `types/` - TypeScript 类型定义
+   - `config/` - 应用配置
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### 状态管理架构
 
-***
+```
+RootStore
+├── UserStore (用户状态)
+│   ├── user: User | null
+│   ├── isLoading: boolean
+│   ├── error: string | null
+│   └── token: string | null
+└── AppStore (应用状态)
+    ├── theme: 'light' | 'dark'
+    ├── isInitialized: boolean
+    └── networkStatus: boolean
+```
 
-# Editing this README
+### 数据流
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```
+UI Component → Action → Store → Service → API
+     ↑                                      ↓
+     └── Observer ← State Update ← Response ←
+```
 
-## Suggestions for a good README
+## 🛠️ 开发环境设置
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 前置要求
 
-## Name
-Choose a self-explaining name for your project.
+- **Node.js** >= 20.0.0
+- **npm** 或 **yarn**
+- **React Native CLI**
+- **Android Studio** (Android 开发)
+- **Xcode** (iOS 开发，仅 macOS)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 安装步骤
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1. **克隆项目**
+   ```bash
+   git clone <repository-url>
+   cd FbdProject
+   ```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+2. **安装依赖**
+   ```bash
+   yarn install
+   # 或
+   npm install
+   ```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+3. **iOS 依赖安装** (仅 macOS)
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+4. **环境配置**
+   ```bash
+   # 复制环境配置文件
+   cp .env.development .env
+   ```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## 🚀 运行项目
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 启动 Metro 服务器
+```bash
+yarn start
+# 或
+npm start
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### 运行 Android 应用
+```bash
+yarn android
+# 或
+npm run android
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 运行 iOS 应用 (仅 macOS)
+```bash
+yarn ios
+# 或
+npm run ios
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 📱 功能特性
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### 用户认证
+- ✅ 用户登录
+- ✅ 用户登出
+- ✅ 登录状态持久化
+- ✅ Token 自动刷新
+- ✅ 错误处理
 
-## License
-For open source projects, say how it is licensed.
+### 状态管理
+- ✅ MobX 响应式状态
+- ✅ 持久化存储
+- ✅ 类型安全
+- ✅ 装饰器语法支持
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### 网络请求
+- ✅ Axios HTTP 客户端
+- ✅ 请求/响应拦截器
+- ✅ 错误处理
+- ✅ 超时配置
+
+### 本地存储
+- ✅ AsyncStorage 封装
+- ✅ 类型安全的存储接口
+- ✅ 错误处理
+
+### 工具函数
+- ✅ 表单验证（邮箱、手机号、密码）
+- ✅ 日期格式化
+- ✅ 货币格式化
+- ✅ 设备信息获取
+
+## 🧪 测试
+
+### 运行测试
+```bash
+yarn test
+# 或
+npm test
+```
+
+### 测试覆盖率
+```bash
+yarn test --coverage
+```
+
+## 📝 代码规范
+
+### ESLint 检查
+```bash
+yarn lint
+# 或
+npm run lint
+```
+
+### 代码格式化
+```bash
+yarn prettier --write .
+```
+
+## 🔧 配置说明
+
+### 环境变量
+
+项目支持多环境配置：
+
+- `.env` - 默认配置
+- `.env.development` - 开发环境
+- `.env.production` - 生产环境
+
+主要配置项：
+```env
+API_BASE_URL=https://api-dev.example.com
+API_TIMEOUT=10000
+DEBUG_MODE=true
+LOG_LEVEL=debug
+APP_ENV=development
+```
+
+### TypeScript 配置
+
+项目启用了以下 TypeScript 特性：
+- 装饰器支持 (`experimentalDecorators`)
+- 装饰器元数据 (`emitDecoratorMetadata`)
+- 类字段定义 (`useDefineForClassFields: false`)
+- 严格属性初始化 (`strictPropertyInitialization: false`)
+
+### Babel 配置
+
+支持的插件：
+- 装饰器语法 (`@babel/plugin-proposal-decorators`)
+- 类属性转换 (`@babel/plugin-transform-class-properties`)
+
+## 📚 API 文档
+
+### 用户服务 (UserService)
+
+#### 登录
+```typescript
+userService.login(credentials: LoginRequest): Promise<ApiResponse<LoginResponse>>
+```
+
+#### 登出
+```typescript
+userService.logout(): Promise<ApiResponse<void>>
+```
+
+#### 获取用户信息
+```typescript
+userService.getUserProfile(): Promise<ApiResponse<UserProfile>>
+```
+
+#### 更新用户信息
+```typescript
+userService.updateProfile(profile: Partial<UserProfile>): Promise<ApiResponse<UserProfile>>
+```
+
+#### 刷新 Token
+```typescript
+userService.refreshToken(): Promise<ApiResponse<{ token: string }>>
+```
+
+## 🔍 故障排除
+
+### 常见问题
+
+1. **Metro 服务器启动失败**
+   ```bash
+   yarn start --reset-cache
+   ```
+
+2. **Android 构建失败**
+   ```bash
+   cd android && ./gradlew clean && cd ..
+   yarn android
+   ```
+
+3. **iOS 构建失败**
+   ```bash
+   cd ios && pod install && cd ..
+   yarn ios
+   ```
+
+4. **依赖安装问题**
+   ```bash
+   rm -rf node_modules yarn.lock
+   yarn install
+   ```
+
+### 调试工具
+
+- **React Native Debugger** - 推荐的调试工具
+- **Flipper** - Facebook 官方调试工具
+- **Chrome DevTools** - 浏览器调试
+
+## 🤝 贡献指南
+
+1. Fork 项目
+2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 创建 Pull Request
+
+## 📄 许可证
+
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
+
+## 📞 联系方式
+
+如有问题或建议，请通过以下方式联系：
+
+- 项目 Issues: [GitHub Issues](https://github.com/your-username/FbdProject/issues)
+- 邮箱: your-email@example.com
+
+## 🙏 致谢
+
+感谢以下开源项目：
+
+- [React Native](https://reactnative.dev/)
+- [MobX](https://mobx.js.org/)
+- [Axios](https://axios-http.com/)
+- [TypeScript](https://www.typescriptlang.org/)
+
+---
+
+**Happy Coding! 🎉**
