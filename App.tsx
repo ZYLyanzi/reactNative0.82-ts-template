@@ -1,13 +1,5 @@
 /**
- * FbdProject - React Native App with TypeScript, MobX, Axios, AsyncStorage
- * 
- * 技术栈:
- * - TypeScript: 强类型支持
- * - MobX: 状态管理
- * - Axios: HTTP客户端
- * - AsyncStorage: 本地存储
- * - Babel: 装饰器和高级语法支持
- * - 环境配置: 开发/生产环境区分
+ * RNTemplate - React Native App with TypeScript, MobX, Axios, AsyncStorage
  *
  * @format
  */

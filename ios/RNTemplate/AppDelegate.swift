@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "FbdProject",
+      withModuleName: "RNTemplate",
       in: window,
       launchOptions: launchOptions
     )

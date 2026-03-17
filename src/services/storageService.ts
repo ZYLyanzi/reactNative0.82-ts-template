@@ -7,38 +7,14 @@ export interface StorageKeys {
   APP_SETTINGS: string;
   THEME: string;
   LANGUAGE: string;
-  mobile: string;
-  userId: string;
-  realname: string;
-  bindBank: string;
-  showOverduePopup: string;
-  channelCode: string;
-  inviterId: string;
-  registerData: string;
-  countDownTime: string;
-  latitude: string;
-  longitude: string;
-  applyId: string;
 }
 
 const STORAGE_KEYS: StorageKeys = {
-  AUTH_TOKEN: '@FbdProject:auth_token',
-  USER_PROFILE: '@FbdProject:user_profile',
-  APP_SETTINGS: '@FbdProject:app_settings',
-  THEME: '@FbdProject:theme',
-  LANGUAGE: '@FbdProject:language',
-  mobile: '@FbdProject:mobile',
-  userId: '@FbdProject:userId',
-  realname: '@FbdProject:realname',
-  bindBank: '@FbdProject:bindBank',
-  showOverduePopup: '@FbdProject:showOverduePopup',
-  channelCode: '@FbdProject:channelCode',
-  inviterId: '@FbdProject:inviterId',
-  registerData: '@FbdProject:registerData',
-  countDownTime: '@FbdProject:countDownTime',
-  latitude: '@FbdProject:latitude',
-  longitude: '@FbdProject:longitude',
-  applyId: '@FbdProject:applyId',
+  AUTH_TOKEN: '@RNTemplate:auth_token',
+  USER_PROFILE: '@RNTemplate:user_profile',
+  APP_SETTINGS: '@RNTemplate:app_settings',
+  THEME: '@RNTemplate:theme',
+  LANGUAGE: '@RNTemplate:language',
 };
 
 class StorageService {
@@ -106,7 +82,7 @@ class StorageService {
     try {
       const storageKeys = keys.map(key => STORAGE_KEYS[key]);
       const values = await AsyncStorage.multiGet(storageKeys);
-      
+
       const result: { [key: string]: any } = {};
       values.forEach(([_storageKey, value], index) => {
         const originalKey = keys[index];
@@ -130,7 +106,7 @@ class StorageService {
         STORAGE_KEYS[key],
         JSON.stringify(value)
       ]);
-      
+
       await AsyncStorage.multiSet(storageKeyValuePairs);
       this.logOperation('MULTI_SET', keyValuePairs.map(([key]) => key).join(','), true);
     } catch (error) {
@@ -142,7 +118,7 @@ class StorageService {
     }
   }
 
-  // 便捷方法
+  // Auth token helpers
   async setAuthToken(token: string): Promise<void> {
     return this.setItem('AUTH_TOKEN', token);
   }
@@ -155,6 +131,7 @@ class StorageService {
     return this.removeItem('AUTH_TOKEN');
   }
 
+  // User profile helpers
   async setUserProfile(profile: any): Promise<void> {
     return this.setItem('USER_PROFILE', profile);
   }
@@ -163,6 +140,7 @@ class StorageService {
     return this.getItem('USER_PROFILE');
   }
 
+  // Theme helpers
   async setTheme(theme: string): Promise<void> {
     return this.setItem('THEME', theme);
   }
@@ -171,6 +149,7 @@ class StorageService {
     return this.getItem<string>('THEME');
   }
 
+  // Language helpers
   async setLanguage(language: string): Promise<void> {
     return this.setItem('LANGUAGE', language);
   }

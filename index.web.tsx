@@ -9,8 +9,8 @@ const Root = () => (
   </SafeAreaProvider>
 );
 
-AppRegistry.registerComponent('FbdProject', () => Root);
-AppRegistry.runApplication('FbdProject', {
+AppRegistry.registerComponent('RNTemplate', () => Root);
+AppRegistry.runApplication('RNTemplate', {
   initialProps: {},
   rootTag: document.getElementById('root'),
 });

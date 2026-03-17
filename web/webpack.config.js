@@ -78,7 +78,7 @@ module.exports = {
     }),
     new webpack.DefinePlugin({
       'process.env': JSON.stringify({
-        API_BASE_URL: process.env.API_BASE_URL || 'https://uatfbd.fujfu.com',
+        API_BASE_URL: process.env.API_BASE_URL || 'https://api.example.com',
         API_TIMEOUT: process.env.API_TIMEOUT || '10000',
         DEBUG_MODE: process.env.DEBUG_MODE ?? 'true',
         LOG_LEVEL: process.env.LOG_LEVEL || 'debug',

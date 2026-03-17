@@ -3391,9 +3391,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"FbdProject@workspace:.":
+"RNTemplate@workspace:.":
   version: 0.0.0-use.local
-  resolution: "FbdProject@workspace:."
+  resolution: "RNTemplate@workspace:."
   dependencies:
     "@babel/core": ^7.25.2
     "@babel/plugin-proposal-decorators": ^7.28.0

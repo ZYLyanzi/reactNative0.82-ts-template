@@ -1,7 +1,6 @@
 import { makeAutoObservable } from 'mobx';
-import userService, { LoginRequest, RegisterAndLoginRequest, PasswordLoginRequest } from '../services/userService';
+import userService, { LoginRequest } from '../services/userService';
 import storageService from '../services/storageService';
-import { device } from '../utils/device';
 
 export interface User {
   id: string;
@@ -10,8 +9,6 @@ export interface User {
   email: string;
   mobile?: string;
   avatar?: string;
-  realname?: string;
-  bindBank?: string;
 }
 
 export class UserStore {
@@ -70,21 +67,18 @@ export class UserStore {
     this.setError(null);
 
     try {
-      // 判断是手机号登录还是用户名密码登录
       const isMobileLogin = /^1[3-9]\d{9}$/.test(usernameOrMobile);
-      
+
       let response;
       if (isMobileLogin) {
-        // 手机号验证码登录
         response = await userService.mobileLogin({
           mobile: usernameOrMobile,
           code: passwordOrCode,
         });
       } else {
-        // 用户名密码登录
-        const credentials: LoginRequest = { 
-          username: usernameOrMobile, 
-          password: passwordOrCode 
+        const credentials: LoginRequest = {
+          username: usernameOrMobile,
+          password: passwordOrCode
         };
         response = await userService.login(credentials);
       }
@@ -93,120 +87,10 @@ export class UserStore {
         this.setToken(response.data.token);
         this.setUser(response.data.user);
       } else {
-        this.setError(response.message || '登录失败');
+        this.setError(response.message || 'Login failed');
       }
     } catch (error: any) {
-      this.setError(error.message || '网络错误，请稍后重试');
-    } finally {
-      this.setLoading(false);
-    }
-  }
-
-  async checkMobileExist(mobile: string): Promise<boolean> {
-    try {
-      const res = await userService.checkMobileExist(mobile);
-      return res.code === 0;
-    } catch (error) {
-      console.error('检查手机号失败:', error);
-      return false;
-    }
-  }
-
-  async registerAndLogin(mobile: string, authCode: string, inviterId?: string, registerChannel?: string): Promise<void> {
-    this.setLoading(true);
-    this.setError(null);
-
-    try {
-      const credentials: RegisterAndLoginRequest = {
-        mobile,
-        authCode,
-        systemType: device.isAndroid() ? 'android' : device.isIOS() ? 'ios' : 'pc',
-        phoneType: 'H5',
-        inviterId,
-        registerChannel: registerChannel || 'login',
-        gps: '', // 可以从本地存储获取GPS信息
-      };
-
-      const res = await userService.registerAndLogin(credentials);
-
-      if (res.code === 0) {
-        // 存储登录信息
-        this.setToken(res.data.token);
-        
-        // 构建用户对象
-        const user: User = {
-          id: res.data.userId,
-          userId: res.data.userId,
-          username: res.data.mobile,
-          email: '',
-          mobile: res.data.mobile,
-          realname: res.data.realname,
-          bindBank: res.data.bindBank,
-        };
-        
-        this.setUser(user);
-
-        // 存储到本地存储
-        await storageService.setItem('mobile', res.data.mobile);
-        await storageService.setItem('userId', res.data.userId);
-        await storageService.setItem('realname', res.data.realname || '');
-        await storageService.setItem('bindBank', res.data.bindBank || '');
-        await storageService.setItem('showOverduePopup', 'true');
-
-      } else {
-        this.setError(res.message || '登录失败');
-      }
-    } catch (error: any) {
-      this.setError(error.message || '网络错误，请稍后重试');
-    } finally {
-      this.setLoading(false);
-    }
-  }
-
-  async passwordLogin(mobile: string, password: string, inviterId?: string): Promise<void> {
-    this.setLoading(true);
-    this.setError(null);
-
-    try {
-      const credentials: PasswordLoginRequest = {
-        mobile,
-        password,
-        systemType: device.isAndroid() ? 'android' : device.isIOS() ? 'ios' : 'pc',
-        phoneType: 'H5',
-        inviterId,
-      };
-
-      const res = await userService.passwordLogin(credentials);
-
-      if (res.code === 0) {
-        // 存储登录信息
-        this.setToken(res.data.token);
-        
-        // 构建用户对象
-        const user: User = {
-          id: res.data.userId,
-          userId: res.data.userId,
-          username: res.data.mobile,
-          email: '',
-          mobile: res.data.mobile,
-          realname: res.data.realname,
-          bindBank: res.data.bindBank,
-        };
-        
-        this.setUser(user);
-
-        // 存储到本地存储
-        await storageService.setItem('mobile', res.data.mobile);
-        await storageService.setItem('userId', res.data.userId);
-        await storageService.setItem('realname', res.data.realname || '');
-        await storageService.setItem('bindBank', res.data.bindBank || '');
-        await storageService.setItem('showOverduePopup', 'true');
-
-      } else {
-        this.setError(res.message || '登录失败');
-      }
-    } catch (error: any) {
-      this.setError(error.message || '网络错误，请稍后重试');
+      this.setError(error.message || 'Network error, please try again');
     } finally {
       this.setLoading(false);
     }

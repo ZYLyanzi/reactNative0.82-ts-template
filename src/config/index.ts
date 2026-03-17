@@ -15,7 +15,7 @@ class ConfigManager {
   constructor() {
     // 从环境变量读取配置，如果没有则使用默认值
     this.config = {
-      API_BASE_URL: process.env.API_BASE_URL || 'https://uatfbd.fujfu.com',
+      API_BASE_URL: process.env.API_BASE_URL || 'https://api.example.com',
       API_TIMEOUT: parseInt(process.env.API_TIMEOUT || '10000', 10),
       DEBUG_MODE: process.env.DEBUG_MODE === 'true' || true,
       LOG_LEVEL: process.env.LOG_LEVEL || 'debug',
